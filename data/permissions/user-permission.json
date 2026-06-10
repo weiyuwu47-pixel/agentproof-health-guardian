@@ -1,0 +1,36 @@
+{
+  "permissionId": "permission_001",
+  "userId": "user_001",
+  "agentId": "health_guardian_001",
+  "allowedData": [
+    "sleep-data.json",
+    "glucose-data.json",
+    "blood-pressure-data.json"
+  ],
+  "deniedData": [
+    "hospital-record.json"
+  ],
+  "allowedActions": [
+    "read_authorized_health_data",
+    "generate_redacted_health_summary",
+    "create_agent_action_record"
+  ],
+  "deniedActions": [
+    "read_full_hospital_record",
+    "share_raw_health_data",
+    "make_medical_diagnosis"
+  ],
+  "shareWith": {
+    "nutritionist_agent": {
+      "allowed": true,
+      "dataType": "redacted_summary_only"
+    },
+    "doctor_assistant_agent": {
+      "allowed": true,
+      "dataType": "redacted_summary_only"
+    },
+    "insurance_agent": {
+      "allowed": false
+    }
+  }
+}

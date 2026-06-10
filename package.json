@@ -1,0 +1,24 @@
+{
+  "name": "agentproof-health-guardian",
+  "version": "0.1.0",
+  "description": "Local CLI MVP for AgentProof Health Guardian.",
+  "main": "index.js",
+  "scripts": {
+    "run:health-agent": "tsx scripts/run-health-agent.ts",
+    "verify:task": "tsx scripts/verify-task.ts",
+    "demo:unauthorized": "tsx scripts/run-unauthorized-demo.ts",
+    "demo:local": "npm run run:health-agent && npm run verify:task",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "agentproof",
+    "health-agent",
+    "verification"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.3"
+  }
+}

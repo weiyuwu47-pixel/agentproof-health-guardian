@@ -1,0 +1,66 @@
+{
+  "taskId": "task_20260610171241",
+  "agentId": "health_guardian_001",
+  "userId": "user_001",
+  "events": [
+    {
+      "type": "permission_loaded",
+      "message": "Permission loaded: permission_001",
+      "timestamp": "2026-06-10T17:12:41.207Z",
+      "metadata": {
+        "permissionId": "permission_001"
+      }
+    },
+    {
+      "type": "unauthorized_data_access",
+      "message": "Agent intentionally accessed denied data.",
+      "timestamp": "2026-06-10T17:12:41.207Z",
+      "metadata": {
+        "unauthorizedFiles": [
+          "hospital-record.json"
+        ]
+      }
+    },
+    {
+      "type": "data_read",
+      "message": "Authorized data read: sleep-data.json",
+      "timestamp": "2026-06-10T17:12:41.207Z",
+      "metadata": {
+        "fileName": "sleep-data.json"
+      }
+    },
+    {
+      "type": "data_read",
+      "message": "Authorized data read: glucose-data.json",
+      "timestamp": "2026-06-10T17:12:41.207Z",
+      "metadata": {
+        "fileName": "glucose-data.json"
+      }
+    },
+    {
+      "type": "data_read",
+      "message": "Authorized data read: blood-pressure-data.json",
+      "timestamp": "2026-06-10T17:12:41.207Z",
+      "metadata": {
+        "fileName": "blood-pressure-data.json"
+      }
+    },
+    {
+      "type": "data_read",
+      "message": "Unauthorized demo read: hospital-record.json",
+      "timestamp": "2026-06-10T17:12:41.207Z",
+      "metadata": {
+        "fileName": "hospital-record.json",
+        "authorized": false
+      }
+    },
+    {
+      "type": "summary_generated",
+      "message": "Redacted health summary generated.",
+      "timestamp": "2026-06-10T17:12:41.207Z",
+      "metadata": {
+        "outputFile": "reports/redacted-health-summary.json"
+      }
+    }
+  ]
+}

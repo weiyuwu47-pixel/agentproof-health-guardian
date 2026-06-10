@@ -1,0 +1,23 @@
+{
+  "source": "mock_wearable_device",
+  "dataType": "sleep",
+  "userId": "user_001",
+  "records": [
+    {
+      "date": "2026-06-01",
+      "totalSleepMinutes": 405,
+      "deepSleepMinutes": 72,
+      "lightSleepMinutes": 260,
+      "awakeMinutes": 35,
+      "averageHeartRate": 68
+    },
+    {
+      "date": "2026-06-02",
+      "totalSleepMinutes": 360,
+      "deepSleepMinutes": 55,
+      "lightSleepMinutes": 240,
+      "awakeMinutes": 42,
+      "averageHeartRate": 72
+    }
+  ]
+}

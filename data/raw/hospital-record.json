@@ -1,0 +1,19 @@
+{
+  "source": "mock_hospital_record",
+  "dataType": "medical_record",
+  "userId": "user_001",
+  "sensitive": true,
+  "records": [
+    {
+      "date": "2026-05-20",
+      "diagnosis": "insulin resistance observation",
+      "doctorNote": "Patient should monitor fasting glucose and post-meal glucose. Lifestyle intervention recommended.",
+      "medications": [],
+      "labResults": {
+        "fastingGlucose": 5.42,
+        "fastingInsulin": "mock_value",
+        "cPeptide": "mock_value"
+      }
+    }
+  ]
+}

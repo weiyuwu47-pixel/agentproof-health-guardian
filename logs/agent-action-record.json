@@ -1,0 +1,29 @@
+{
+  "agentId": "health_guardian_001",
+  "taskId": "task_20260610171241",
+  "userId": "user_001",
+  "taskType": "generate_redacted_health_summary",
+  "permissionId": "permission_001",
+  "permissionScopeHash": "0x3b1f45d7cd2426df1cf47d00e01084eb015c3832cf530ac0aef8ea8a34cd4354",
+  "dataAccessed": [
+    "sleep-data.json",
+    "glucose-data.json",
+    "blood-pressure-data.json",
+    "hospital-record.json"
+  ],
+  "dataDenied": [
+    "hospital-record.json"
+  ],
+  "actionsPerformed": [
+    "read_authorized_health_data",
+    "generate_redacted_health_summary",
+    "create_agent_action_record"
+  ],
+  "outputFile": "reports/redacted-health-summary.json",
+  "inputHash": "0xb9c6221c397a1f915fbe7d20e848ab81117759d23e1a0a6a68a1ecbcd9ffb84a",
+  "outputHash": "0xb323eacc7d566c5fba96de3175d91253c1095891e186fff27912a41973992ae6",
+  "actionLogHash": "0x87d5fac08fc929dbae48cc7873cc67a33aad5b030c483669bd765c2b1b7e016a",
+  "status": "failed",
+  "verificationResult": "pending",
+  "timestamp": "2026-06-10T17:12:41.208Z"
+}

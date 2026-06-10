@@ -1,0 +1,19 @@
+{
+  "source": "mock_blood_pressure_monitor",
+  "dataType": "blood_pressure",
+  "userId": "user_001",
+  "records": [
+    {
+      "timestamp": "2026-06-01T07:30:00Z",
+      "systolic": 118,
+      "diastolic": 76,
+      "pulse": 70
+    },
+    {
+      "timestamp": "2026-06-02T07:30:00Z",
+      "systolic": 122,
+      "diastolic": 78,
+      "pulse": 72
+    }
+  ]
+}
