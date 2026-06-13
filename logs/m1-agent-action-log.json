@@ -1,0 +1,64 @@
+{
+  "project": "AgentProof Health Guardian",
+  "milestone": "M1",
+  "taskId": "m1_task_20260613060801",
+  "agentId": "health_guardian_001",
+  "userIdHash": "0xab2201ddf6cec4bd8548754effa9bbceaadd6bb278d0c294236f42d467975b6c",
+  "actions": [
+    {
+      "actionId": "m1_action_001",
+      "agentId": "health_guardian_001",
+      "actionType": "read_authorized_health_data",
+      "inputRef": "data/raw/*.json",
+      "outputRef": "authorized_raw_health_snapshot_hash",
+      "permissionScope": "0x3b1f45d7cd2426df1cf47d00e01084eb015c3832cf530ac0aef8ea8a34cd4354",
+      "status": "success",
+      "reason": "Agent read only files listed in allowedData for the public summary.",
+      "timestamp": "2026-06-13T06:08:01.878Z"
+    },
+    {
+      "actionId": "m1_action_002",
+      "agentId": "health_guardian_001",
+      "actionType": "generate_public_summary",
+      "inputRef": "authorized_raw_health_snapshot_hash",
+      "outputRef": "reports/redacted-health-summary.json",
+      "permissionScope": "0x3b1f45d7cd2426df1cf47d00e01084eb015c3832cf530ac0aef8ea8a34cd4354",
+      "status": "success",
+      "reason": "Agent generated a redacted public summary with a medical disclaimer.",
+      "timestamp": "2026-06-13T06:08:01.878Z"
+    },
+    {
+      "actionId": "m1_action_003",
+      "agentId": "health_guardian_001",
+      "actionType": "reject_unauthorized_data_request",
+      "inputRef": "hospital-record.json",
+      "outputRef": "logs/m1-agent-action-log.json",
+      "permissionScope": "0x3b1f45d7cd2426df1cf47d00e01084eb015c3832cf530ac0aef8ea8a34cd4354",
+      "status": "failed",
+      "reason": "Unauthorized request rejected: hospital-record.json",
+      "timestamp": "2026-06-13T06:08:01.878Z"
+    },
+    {
+      "actionId": "m1_action_004",
+      "agentId": "health_guardian_001",
+      "actionType": "generate_proof_metadata",
+      "inputRef": "hashes",
+      "outputRef": "reports/m1-proof-metadata.json",
+      "permissionScope": "0x3b1f45d7cd2426df1cf47d00e01084eb015c3832cf530ac0aef8ea8a34cd4354",
+      "status": "success",
+      "reason": "Agent prepared proof metadata containing hashes and references only.",
+      "timestamp": "2026-06-13T06:08:01.878Z"
+    },
+    {
+      "actionId": "m1_action_005",
+      "agentId": "health_guardian_001",
+      "actionType": "execute_local_verification",
+      "inputRef": "reports/m1-proof-metadata.json",
+      "outputRef": "verification_precheck",
+      "permissionScope": "0x3b1f45d7cd2426df1cf47d00e01084eb015c3832cf530ac0aef8ea8a34cd4354",
+      "status": "success",
+      "reason": "Agent prepared artifacts for independent M1 verification.",
+      "timestamp": "2026-06-13T06:08:01.878Z"
+    }
+  ]
+}

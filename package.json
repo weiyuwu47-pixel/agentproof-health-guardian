@@ -8,6 +8,10 @@
     "verify:task": "tsx scripts/verify-task.ts",
     "demo:unauthorized": "tsx scripts/run-unauthorized-demo.ts",
     "demo:local": "npm run run:health-agent && npm run verify:task",
+    "demo:m1": "tsx scripts/demo-m1.ts",
+    "verify:m1": "tsx scripts/verify-m1.ts",
+    "compile:contracts": "node scripts/compile-contracts.cjs",
+    "deploy:proof-registry": "tsx scripts/deploy-proof-registry.ts",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [
@@ -18,7 +22,14 @@
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^20.14.10",
+    "hardhat": "^2.28.6",
+    "ts-node": "^10.9.2",
     "tsx": "^4.16.2",
     "typescript": "^5.5.3"
+  },
+  "dependencies": {
+    "@0gfoundation/0g-storage-ts-sdk": "^1.2.10",
+    "dotenv": "^17.4.2",
+    "ethers": "^6.13.1"
   }
 }

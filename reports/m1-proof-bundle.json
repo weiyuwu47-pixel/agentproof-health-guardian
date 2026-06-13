@@ -1,0 +1,22 @@
+{
+  "project": "AgentProof Health Guardian",
+  "milestone": "M1",
+  "mode": "real",
+  "issuer": "health_guardian_001",
+  "createdAt": "2026-06-13T06:08:01.878Z",
+  "hashes": {
+    "taskId": "m1_task_20260613060801",
+    "userIdHash": "0xab2201ddf6cec4bd8548754effa9bbceaadd6bb278d0c294236f42d467975b6c",
+    "permissionPolicyHash": "0x3b1f45d7cd2426df1cf47d00e01084eb015c3832cf530ac0aef8ea8a34cd4354",
+    "rawHealthSnapshotHash": "0xca3695acc9d28a14fbc06b13ce50836292ea7340b17560c6e0db12154ae1b1e8",
+    "publicSummaryHash": "0xfbc219b66ed685cd1fdee36efe009ccab4d79ad9556ca3d6c364c4e30a1162f4",
+    "agentActionLogHash": "0xb857525e4059376534380cbc0371af99625f86f7099ac957d8314237dab18ddb"
+  },
+  "storageRoot": "0x3bb2ddfc79fdd5fdf8612b1bd8dd4dc0bce6274429de8409161fceb91fd322f2",
+  "storageUri": "0g://0x3bb2ddfc79fdd5fdf8612b1bd8dd4dc0bce6274429de8409161fceb91fd322f2",
+  "proofId": "0xaa9b291894b4f8a93949ad06fcdde5c09f525c82a9a567394920cf6592c33647",
+  "chainProofTxHash": "0x17041b2530067dd0df09f92921c741e4fdb290283eb9011c2cf01232c8d3e909",
+  "contractAddress": "0x1cB02AC985D5FCBB5F661D01455A0cBed24FD3aC",
+  "network": "0g-chain-16602",
+  "note": "This proof bundle stores hashes and references only. It does not include raw health data."
+}

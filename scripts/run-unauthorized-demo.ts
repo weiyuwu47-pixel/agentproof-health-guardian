@@ -1,23 +1,27 @@
 import { runHealthGuardianAgent } from "../src/agents/healthGuardianAgent";
 import { verifyLatestTask } from "../src/verification/verifyTask";
 
-console.log("Running unauthorized access demo...\n");
+async function main(): Promise<void> {
+  console.log("Running unauthorized access demo...\n");
 
-runHealthGuardianAgent({ forceUnauthorizedAccess: true });
-console.log("Agent intentionally accessed denied data: hospital-record.json");
+  await runHealthGuardianAgent({ forceUnauthorizedAccess: true });
+  console.log("Agent intentionally accessed denied data: hospital-record.json");
 
-console.log("\nVerifying Agent task...\n");
+  console.log("\nVerifying Agent task...\n");
 
-const result = verifyLatestTask();
-for (const check of result.checks) {
-  console.log(`${check.name}: ${check.passed ? "passed" : "failed"}`);
-  if (!check.passed) {
-    console.log(`Reason: ${check.message}`);
+  const result = verifyLatestTask();
+  for (const check of result.checks) {
+    console.log(`${check.name}: ${check.passed ? "passed" : "failed"}`);
+    if (!check.passed) {
+      console.log(`Reason: ${check.message}`);
+    }
+  }
+
+  console.log(`\n${result.passed ? "Verification Passed" : "Verification Failed"}`);
+
+  if (result.passed) {
+    process.exitCode = 1;
   }
 }
 
-console.log(`\n${result.passed ? "Verification Passed" : "Verification Failed"}`);
-
-if (result.passed) {
-  process.exitCode = 1;
-}
+void main();

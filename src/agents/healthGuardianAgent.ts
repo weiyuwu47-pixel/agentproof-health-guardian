@@ -1,11 +1,11 @@
 import { join } from "path";
+import { getComputeProvider } from "../infrastructure/compute/getComputeProvider";
 import { checkActions, checkDataAccess } from "../permissions/checkPermission";
 import type {
   AgentActionLog,
   AgentActionRecord,
   HealthDataFile,
-  PermissionScope,
-  RedactedHealthSummary
+  PermissionScope
 } from "../types";
 import { readJson, writeJson } from "../utils/file";
 import { hashJson } from "../utils/hash";
@@ -16,20 +16,6 @@ const reportPath = join(process.cwd(), "reports", "redacted-health-summary.json"
 const actionLogPath = join(process.cwd(), "logs", "agent-action-log.json");
 const actionRecordPath = join(process.cwd(), "logs", "agent-action-record.json");
 
-type SleepRecord = {
-  totalSleepMinutes: number;
-};
-
-type GlucoseRecord = {
-  value: number;
-  context: string;
-};
-
-type BloodPressureRecord = {
-  systolic: number;
-  diastolic: number;
-};
-
 function nowIso(): string {
   return new Date().toISOString();
 }
@@ -38,65 +24,9 @@ function createTaskId(): string {
   return `task_${new Date().toISOString().replace(/[-:.TZ]/g, "").slice(0, 14)}`;
 }
 
-function allowedShareTargets(permission: PermissionScope): string[] {
-  return Object.entries(permission.shareWith)
-    .filter(([, value]) => {
-      return (
-        typeof value === "object" &&
-        value !== null &&
-        "allowed" in value &&
-        (value as { allowed?: unknown }).allowed === true
-      );
-    })
-    .map(([key]) => key);
-}
-
-function buildSummary(
-  permission: PermissionScope,
-  dataByFile: Record<string, HealthDataFile>
-): RedactedHealthSummary {
-  const sleepData = dataByFile["sleep-data.json"] as HealthDataFile<SleepRecord>;
-  const glucoseData = dataByFile["glucose-data.json"] as HealthDataFile<GlucoseRecord>;
-  const bloodPressureData = dataByFile[
-    "blood-pressure-data.json"
-  ] as HealthDataFile<BloodPressureRecord>;
-
-  const averageSleepMinutes =
-    sleepData.records.reduce((sum, record) => sum + record.totalSleepMinutes, 0) /
-    sleepData.records.length;
-  const fastingValues = glucoseData.records
-    .filter((record) => record.context === "fasting")
-    .map((record) => record.value);
-  const latestBloodPressure = bloodPressureData.records[bloodPressureData.records.length - 1];
-
-  return {
-    summaryType: "redacted_health_summary",
-    userId: permission.userId,
-    generatedFor: allowedShareTargets(permission),
-    includedDataTypes: ["sleep", "glucose", "blood_pressure"],
-    excludedDataTypes: ["full_hospital_record"],
-    summary: {
-      sleep: {
-        averageSleepMinutes,
-        note: "Recent sleep duration appears slightly insufficient in this mock dataset."
-      },
-      glucose: {
-        fastingValues,
-        note: "Fasting glucose values are included for lifestyle discussion only."
-      },
-      bloodPressure: {
-        latest: `${latestBloodPressure.systolic}/${latestBloodPressure.diastolic}`,
-        note: "Blood pressure readings are included as self-monitoring data."
-      }
-    },
-    disclaimer:
-      "This is not medical advice or diagnosis. It is a redacted summary generated from authorized mock health data."
-  };
-}
-
-export function runHealthGuardianAgent(options?: {
+export async function runHealthGuardianAgent(options?: {
   forceUnauthorizedAccess?: boolean;
-}): AgentActionRecord {
+}): Promise<AgentActionRecord> {
   const permission = readJson<PermissionScope>(permissionPath);
   const taskId = createTaskId();
   const events: AgentActionLog["events"] = [];
@@ -150,10 +80,16 @@ export function runHealthGuardianAgent(options?: {
     });
   }
 
-  const summary = buildSummary(permission, dataByFile);
+  const computeProvider = getComputeProvider();
+  const summary = await computeProvider.generateHealthSummary({
+    userId: permission.userId,
+    authorizedData: Object.values(dataByFile),
+    permissionScope: permission
+  });
   writeJson(reportPath, summary);
   event("summary_generated", "Redacted health summary generated.", {
-    outputFile: "reports/redacted-health-summary.json"
+    outputFile: "reports/redacted-health-summary.json",
+    computeProvider: computeProvider.name
   });
 
   const actionLog: AgentActionLog = {

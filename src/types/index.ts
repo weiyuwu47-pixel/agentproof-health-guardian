@@ -69,6 +69,8 @@ export type RedactedHealthSummary = {
     };
   };
   disclaimer: string;
+  computeProvider?: string;
+  model?: string;
 };
 
 export type VerificationResult = {
@@ -78,4 +80,72 @@ export type VerificationResult = {
     passed: boolean;
     message: string;
   }>;
+};
+
+export type ZeroGMode = "mock" | "real";
+
+export type M1AgentActionLogEntry = {
+  actionId: string;
+  agentId: string;
+  actionType: string;
+  inputRef: string;
+  outputRef: string;
+  permissionScope: string;
+  status: "success" | "failed";
+  reason: string;
+  timestamp: string;
+};
+
+export type M1AgentActionLog = {
+  project: "AgentProof Health Guardian";
+  milestone: "M1";
+  taskId: string;
+  agentId: string;
+  userIdHash: string;
+  actions: M1AgentActionLogEntry[];
+};
+
+export type M1ProofMetadata = {
+  project: "AgentProof Health Guardian";
+  milestone: "M1";
+  mode: ZeroGMode;
+  agentId: string;
+  taskId: string;
+  userIdHash: string;
+  permissionPolicyHash: string;
+  rawHealthSnapshotHash: string;
+  publicSummaryHash: string;
+  agentActionLogHash: string;
+  storageRoot: string;
+  storageUri?: string;
+  chainProofTxHash: string;
+  proofId: string;
+  contractAddress: string;
+  network: string;
+  issuer: string;
+  createdAt: string;
+  verificationStatus: "pending" | "passed" | "failed";
+};
+
+export type ProofBundle = {
+  project: "AgentProof Health Guardian";
+  milestone: "M1";
+  mode: ZeroGMode;
+  issuer: string;
+  createdAt: string;
+  hashes: {
+    taskId: string;
+    userIdHash: string;
+    permissionPolicyHash: string;
+    rawHealthSnapshotHash: string;
+    publicSummaryHash: string;
+    agentActionLogHash: string;
+  };
+  storageRoot: string;
+  storageUri?: string;
+  proofId: string;
+  chainProofTxHash: string;
+  contractAddress: string;
+  network: string;
+  note: string;
 };

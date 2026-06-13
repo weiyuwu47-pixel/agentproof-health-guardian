@@ -30,5 +30,7 @@
       "note": "Blood pressure readings are included as self-monitoring data."
     }
   },
-  "disclaimer": "This is not medical advice or diagnosis. It is a redacted summary generated from authorized mock health data."
+  "disclaimer": "This is not medical advice or diagnosis. It is a redacted summary generated from authorized mock health data.",
+  "computeProvider": "mock",
+  "model": "deterministic-local-summary"
 }
