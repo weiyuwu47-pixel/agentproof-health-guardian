@@ -1,51 +1,106 @@
 # AgentProof Health Guardian
 
-中文名：基于 AgentProof 的健康管家 Agent
+AgentProof Health Guardian is a hackathon demo for a verifiable health-agent workflow. It shows how a Health Guardian Agent can read only user-authorized mock health data, generate a redacted health summary with a pluggable compute provider, and commit verifiable proof records to 0G Storage and 0G Chain.
 
-AgentProof Health Guardian 是一个黑客松 demo 项目，用于展示敏感数据场景下的 Verifiable Agent Workflow。它让一个 Health Guardian Agent 在用户授权范围内读取 mock 健康数据，调用可插拔 compute provider 生成脱敏健康摘要，并把可验证 proof 写入 0G Storage 和 0G Chain。
+The current version is M1.5:
 
-当前版本定位为 M1.5：M0 本地 CLI 闭环已完成，M1 真实 0G proof flow 已完成，M1.5 增加了轻量 Agent 链上身份验证，并提供一个静态前端 Dashboard 用于录屏和黑客松展示。
+- M0: local CLI verification loop.
+- M1: real 0G Storage and 0G Chain proof flow.
+- M1.5: lightweight on-chain Agent Identity verification.
+- Frontend: static dashboard for demo recording and judging.
 
-## Demo Narrative
+## Why This Exists
 
-这个项目回答一个核心问题：
+Health data is one of the more sensitive categories of personal data. When an AI Agent reads sleep, glucose, blood pressure, or other health signals and generates a summary, users and third parties need a way to verify:
 
-当 AI Agent 读取睡眠、血糖、血压等敏感健康数据并生成摘要时，用户或第三方如何验证它读取了什么、没有越权、生成结果是否被篡改，以及这次任务是否来自一个已注册的 Agent 身份。
+- what data the Agent was allowed to read;
+- what data the Agent actually accessed;
+- whether restricted data was excluded;
+- which compute provider and model generated the summary;
+- whether the output, action log, and proof metadata were modified;
+- whether the task proof came from a registered Agent identity.
 
-项目不会把原始健康数据上传到 0G。0G 只保存 proof bundle、公开摘要、行为日志、hash metadata 和链上 proof reference。
+This project is not a general health app. It is a Verifiable Agent Workflow Dashboard and CLI demo.
 
-## Current Status
+## Core Demo Narrative
 
-- M0：本地 CLI 验证闭环。
-- M1a：mock proof provider。
-- M1b：真实 0G Storage proof bundle 上传。
-- M1c：真实 0G Chain `AgentProofRegistry` task proof 写入。
-- M1.5：链上 Agent Profile 注册、读取和 task proof 绑定。
-- Frontend：静态 React Dashboard，展示 Agent 身份、授权范围、AI 生成记录、0G proof 和验证结果。
+1. The user defines a permission policy.
+2. The Health Guardian Agent reads only authorized mock data.
+3. A compute provider generates a redacted health summary.
+4. The system records an Agent action log.
+5. Stable hashes are generated for the permission policy, authorized health snapshot, public summary, and action log.
+6. A proof bundle is uploaded to 0G Storage.
+7. Key proof metadata is written to 0G Chain through `AgentProofRegistry`.
+8. The verifier recomputes local hashes and reads on-chain proof data.
+9. M1.5 additionally verifies that the task proof is bound to an on-chain Agent Profile.
+
+Raw health data is not uploaded to 0G. Only proof bundles, public summaries, action logs, and hash metadata are used for verification.
+
+## Agent Identity Verification
+
+M1.5 adds a lightweight Agent identity layer.
+
+The demo Agent has a structured Agent Profile stored in:
+
+```text
+data/agent/health-guardian-agent-profile.json
+```
+
+The profile includes the Agent name, Agent ID, version, owner address, capabilities, permission requirements, and metadata. The project computes stable hashes for:
+
+- `agentProfileHash`
+- `capabilitiesHash`
+- `metadataHash`
+
+The `AgentProofRegistry` contract stores an on-chain Agent Profile record. During the M1.5 flow:
+
+1. The Agent Profile is registered or reused on-chain.
+2. The registry returns an `agentProfileId`.
+3. Each task proof is written with that `agentProfileId`.
+4. The verifier reads the on-chain Agent Profile.
+5. The verifier checks that the profile hash matches the local profile.
+6. The verifier checks that the task proof is bound to the registered Agent Profile.
+
+This means the demo does not only prove that a task output exists. It also proves that the task is associated with a specific registered Health Guardian Agent identity.
 
 ## What The Workflow Verifies
 
-1. Agent Identity：Health Guardian Agent 是否已注册到链上，profile hash 是否一致。
-2. Permission Scope：本次任务是否只读取用户授权的数据。
-3. AI Generation Record：脱敏摘要、compute provider、model 和 output hash 是否可追踪。
-4. Action Log：Agent 行为日志是否和 proof metadata 中的 hash 匹配。
-5. 0G Storage：proof bundle 是否产生真实 storage root。
-6. 0G Chain：task proof 是否写入链上，并绑定到 `agentProfileId`。
-7. Verification Result：本地 verifier 是否可以重新计算 hash 并读取链上 proof。
+- Agent identity hash check.
+- On-chain Agent Profile read check.
+- Permission scope check.
+- Output hash check.
+- Action log hash check.
+- Task proof bound to Agent Profile check.
+- On-chain proof read check.
+- 0G Storage proof reference presence.
+- 0G Chain transaction and proof ID presence.
+
+A successful M1.5 verification includes:
+
+```text
+Agent identity hash check: passed
+On-chain agent profile read check: passed
+Permission scope check: passed
+Output hash check: passed
+Action log hash check: passed
+Task proof bound to agent profile: passed
+On-chain proof read check: passed
+M1 Verification Passed
+```
 
 ## Privacy Boundary
 
-本项目只使用 mock 健康数据，且明确遵守以下边界：
+This project uses mock health data only. It intentionally follows a strict privacy boundary:
 
-- 不上传原始健康数据到 0G。
-- 不上传完整医院病历。
-- 不提交 `.env`。
-- 不提交私钥、API key 或真实密钥。
-- 不在代码、文档、日志中硬编码私钥。
-- 不做医疗诊断。
-- 输出内容不是医疗建议。
+- No raw health data is uploaded to 0G.
+- Full hospital records are denied by the demo permission policy.
+- `.env` is ignored and must not be committed.
+- Private keys and API keys must never be committed.
+- Private keys must not be hardcoded in code, docs, logs, or demo artifacts.
+- The generated summary is not a medical diagnosis.
+- The generated summary is not medical advice.
 
-0G proof 中只包含或引用：
+The 0G proof flow stores or references only proof-related data such as:
 
 - `permissionPolicyHash`
 - `rawHealthSnapshotHash`
@@ -79,9 +134,9 @@ AgentProof Health Guardian 是一个黑客松 demo 项目，用于展示敏感�
 ├── src/
 │   ├── agents/                        # Health Guardian agent logic
 │   ├── identity/                      # Agent identity hash/profile helpers
-│   ├── infrastructure/                # Compute, storage, chain providers
+│   ├── infrastructure/                # Compute, storage, and chain providers
 │   ├── m1/                            # M1 proof flow orchestration
-│   ├── permissions/                   # Permission loading/checking
+│   ├── permissions/                   # Permission loading and checking
 │   ├── verification/                  # Local verification logic
 │   └── zeroG/                         # 0G config and chain helpers
 ├── .env.example                       # Safe config template, no secrets
@@ -102,7 +157,7 @@ cd frontend
 npm install
 ```
 
-## Run Local Demo
+## Run The Local Demo
 
 ```bash
 npm run demo:local
@@ -114,7 +169,7 @@ This runs the local Health Guardian Agent and verifier. Expected result:
 Verification Passed
 ```
 
-## Run Unauthorized Access Demo
+## Run The Unauthorized Access Demo
 
 ```bash
 npm run demo:unauthorized
@@ -122,7 +177,7 @@ npm run demo:unauthorized
 
 This intentionally records access to `hospital-record.json`. The verifier should reject it.
 
-## Run M1/M1.5 Proof Demo
+## Run The M1/M1.5 Proof Demo
 
 Mock mode:
 
@@ -134,22 +189,23 @@ npm run verify:m1
 Real 0G mode:
 
 1. Copy `.env.example` to `.env`.
-2. Fill local secrets in `.env`. Do not commit `.env`.
-3. Compile the registry contract:
+2. Fill local secrets in `.env`.
+3. Do not commit `.env`.
+4. Compile the registry contract:
 
 ```bash
 npm run compile:contracts
 ```
 
-4. Deploy the registry if needed:
+5. Deploy the registry if needed:
 
 ```bash
 npm run deploy:proof-registry
 ```
 
-5. Put the deployed contract address into `.env`.
-6. Set `ZERO_G_MODE=real`.
-7. Run:
+6. Put the deployed contract address into `.env`.
+7. Set `ZERO_G_MODE=real`.
+8. Run:
 
 ```bash
 npm run demo:m1
@@ -164,12 +220,12 @@ The compute provider is selected by `COMPUTE_PROVIDER` in `.env`.
 
 Supported values:
 
-- `mock`：default deterministic local summary.
-- `local`：deterministic local summary marked as local provider.
-- `openai`：OpenAI-compatible `/chat/completions`, using `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL`.
-- `glm`：GLM-compatible provider, using `GLM_API_KEY`, `GLM_BASE_URL`, `GLM_MODEL`.
-- `anthropic`：stub for future extension.
-- `zeroG`：stub for future 0G Compute integration.
+- `mock`: default deterministic local summary.
+- `local`: deterministic local summary marked as a local provider.
+- `openai`: OpenAI-compatible `/chat/completions`, using `OPENAI_API_KEY`, `OPENAI_BASE_URL`, and `OPENAI_MODEL`.
+- `glm`: GLM-compatible provider, using `GLM_API_KEY`, `GLM_BASE_URL`, and `GLM_MODEL`.
+- `anthropic`: stub for future extension.
+- `zeroG`: stub for future 0G Compute integration.
 
 If `COMPUTE_PROVIDER=openai` or `COMPUTE_PROVIDER=glm`, missing key, base URL, or model causes a clear error instead of falling back to mock.
 
@@ -189,13 +245,14 @@ Build it:
 npm run frontend:build
 ```
 
-The Dashboard shows:
+The dashboard shows:
 
-- Agent chain identity.
-- User permission scope.
-- AI generation record.
-- 0G Storage and 0G Chain proof metadata.
-- Verification checklist.
+- on-chain Agent identity;
+- user permission scope;
+- AI generation record;
+- redacted summary;
+- 0G Storage and 0G Chain proof metadata;
+- verification checklist;
 - `M1 Verification Passed` result.
 
 ## Demo Exports
@@ -211,27 +268,12 @@ These are presentation artifacts only. They should not contain private keys or A
 
 ## Important Output Files
 
-- `reports/redacted-health-summary.json`：脱敏健康摘要。
-- `reports/m1-proof-bundle.json`：proof bundle with hashes and references.
-- `reports/m1-proof-metadata.json`：proof metadata with agent identity, storage root, tx hash and proof ID.
-- `logs/agent-action-log.json`：local action log.
-- `logs/m1-agent-action-log.json`：M1 action log.
-- `data/agent/health-guardian-agent-profile.json`：demo Agent Profile。
-
-## Verification Output
-
-A successful M1.5 verification includes checks similar to:
-
-```text
-Agent identity hash check: passed
-On-chain agent profile read check: passed
-Permission scope check: passed
-Output hash check: passed
-Action log hash check: passed
-Task proof bound to agent profile: passed
-On-chain proof read check: passed
-M1 Verification Passed
-```
+- `reports/redacted-health-summary.json`: redacted health summary.
+- `reports/m1-proof-bundle.json`: proof bundle with hashes and references.
+- `reports/m1-proof-metadata.json`: proof metadata with Agent identity, storage root, transaction hash, and proof ID.
+- `logs/agent-action-log.json`: local action log.
+- `logs/m1-agent-action-log.json`: M1 action log.
+- `data/agent/health-guardian-agent-profile.json`: demo Agent Profile.
 
 ## Medical Disclaimer
 
