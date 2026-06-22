@@ -21,10 +21,12 @@ export function getComputeProvider(): ComputeProvider {
     case "anthropic":
       return new AnthropicComputeProvider();
     case "zeroG":
+    case "zerog":
+    case "0g":
       return new ZeroGComputeProvider();
     default:
       throw new Error(
-        `Unsupported COMPUTE_PROVIDER "${provider}". Expected mock/openai/glm/anthropic/local/zeroG.`
+        `Unsupported COMPUTE_PROVIDER "${provider}". Expected mock/openai/glm/anthropic/local/zeroG/zerog/0g.`
       );
   }
 }

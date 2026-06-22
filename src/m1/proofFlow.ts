@@ -308,7 +308,7 @@ export async function verifyM1ProofArtifacts(): Promise<{
     {
       name: "Raw health snapshot hash check",
       passed: metadata.rawHealthSnapshotHash === expectedRawHash,
-      message: "Raw health snapshot hash matches authorized mock data only."
+      message: "Raw health snapshot hash matches authorized demo data only."
     },
     {
       name: "Public summary hash check",

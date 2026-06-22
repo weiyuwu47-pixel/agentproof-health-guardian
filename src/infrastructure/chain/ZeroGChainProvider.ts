@@ -65,12 +65,17 @@ function parseAgentProfileId(
 }
 
 function profileIsActive(profile: unknown): boolean {
-  return Boolean(
-    profile &&
-      typeof profile === "object" &&
-      "active" in profile &&
-      (profile as { active?: unknown }).active === true
-  );
+  if (!profile || typeof profile !== "object") {
+    return false;
+  }
+
+  const namedActive = (profile as { active?: unknown }).active;
+  if (typeof namedActive === "boolean") {
+    return namedActive;
+  }
+
+  const indexedActive = (profile as { [index: number]: unknown })[7];
+  return indexedActive === true;
 }
 
 export class ZeroGChainProvider implements ChainProvider {

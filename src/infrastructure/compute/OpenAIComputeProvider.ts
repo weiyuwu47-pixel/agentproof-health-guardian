@@ -41,7 +41,7 @@ function requireOpenAIConfig(): {
 
 function buildPrompt(input: HealthSummaryInput): string {
   return [
-    "Generate a redacted health summary from authorized mock health data.",
+    "Generate a redacted health summary from authorized demo health data.",
     "Do not make medical diagnoses. Do not include raw hospital records.",
     "Return JSON only with fields: summary, includedDataTypes, excludedDataTypes.",
     JSON.stringify({
@@ -84,7 +84,7 @@ export class OpenAIComputeProvider implements ComputeProvider {
           {
             role: "system",
             content:
-              "You generate concise redacted health summaries from authorized mock health data. You are not a doctor and must not diagnose."
+              "You generate concise redacted health summaries from authorized demo health data. You are not a doctor and must not diagnose."
           },
           {
             role: "user",
@@ -117,7 +117,7 @@ export class OpenAIComputeProvider implements ComputeProvider {
       excludedDataTypes: ["full_hospital_record"],
       summary: safeParseSummary(content),
       disclaimer:
-        "This is not medical advice or diagnosis. It is a redacted summary generated from authorized mock health data.",
+        "This is not medical advice or diagnosis. It is a redacted summary generated from authorized demo health data.",
       computeProvider: "openai-compatible",
       model
     };

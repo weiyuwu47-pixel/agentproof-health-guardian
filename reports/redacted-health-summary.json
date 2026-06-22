@@ -11,17 +11,17 @@
     "full_hospital_record"
   ],
   "summary": {
-    "summary": "This redacted summary covers authorized wearable and monitor data for user_001 from 2026-06-01 to 2026-06-02. Sleep tracking shows an average of 382.5 minutes per night with an average heart rate of 70 bpm. Glucose readings indicate fasting levels between 5.4 and 5.6 mmol/L, with a post-breakfast reading of 7.8 mmol/L. Blood pressure measurements range from 118/76 to 122/78 mmHg with pulses of 70-72 bpm. This report is generated for informational purposes only and does not constitute medical advice or diagnosis.",
+    "summary": "Based on authorized wearable and monitoring data from 2026-06-01 to 2026-06-02 for user_001: Sleep patterns show total sleep durations of 405 and 360 minutes, with deep sleep ranging from 55 to 72 minutes and light sleep around 240-260 minutes. Average resting heart rate was recorded between 68 and 72 bpm. Fasting glucose levels were 5.4 and 5.6 mmol/L, with a post-breakfast reading of 7.8 mmol/L. Blood pressure readings ranged from 118/76 to 122/78 mmHg with pulses of 70 and 72 bpm. Hospital records were excluded per permission scope. This summary reflects observed metrics only and does not constitute medical advice or diagnosis.",
     "includedDataTypes": [
       "sleep",
       "glucose",
       "blood_pressure"
     ],
     "excludedDataTypes": [
-      "hospital-record"
+      "hospital-record.json"
     ]
   },
-  "disclaimer": "This is not medical advice or diagnosis. It is a redacted summary generated from authorized mock health data.",
-  "computeProvider": "openai-compatible",
+  "disclaimer": "This is not medical advice or diagnosis. It is a redacted summary generated from authorized demo health data.",
+  "computeProvider": "0g-compute",
   "model": "0gm-1.0-35b-a3b"
 }

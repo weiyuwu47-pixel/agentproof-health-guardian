@@ -47,7 +47,7 @@ export default function App() {
           <h1 className="max-w-4xl text-5xl font-bold tracking-tight">AgentProof Health Guardian</h1>
           <p className="mt-4 text-2xl font-semibold text-mint">Verifiable Health Agent Workflow on 0G</p>
           <p className="mt-5 max-w-4xl text-lg leading-8 text-slate-200">
-            A health guardian agent that reads authorized mock health data, generates a redacted
+            A health guardian agent that reads authorized demo health data, uses 0G Compute to generate a redacted
             summary, and commits verifiable proofs to 0G Storage and 0G Chain.
           </p>
         </div>

@@ -14,6 +14,7 @@
     "deploy:proof-registry": "tsx scripts/deploy-proof-registry.ts",
     "frontend:dev": "cd frontend && npm run dev",
     "frontend:build": "cd frontend && npm run build",
+    "build": "npm run frontend:build",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [

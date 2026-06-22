@@ -1,11 +1,11 @@
 # AgentProof Health Guardian
 
-AgentProof Health Guardian is a hackathon demo for a verifiable health-agent workflow. It shows how a Health Guardian Agent can read only user-authorized mock health data, generate a redacted health summary with a pluggable compute provider, and commit verifiable proof records to 0G Storage and 0G Chain.
+AgentProof Health Guardian is a hackathon demo for a verifiable health-agent workflow. It shows how a Health Guardian Agent can read only user-authorized demo health data, generate a redacted health summary with 0G Compute, and commit verifiable proof records to 0G Storage and 0G Chain.
 
 The current version is M1.5:
 
 - M0: local CLI verification loop.
-- M1: real 0G Storage and 0G Chain proof flow.
+- M1: real 0G Compute, 0G Storage, and 0G Chain proof flow.
 - M1.5: lightweight on-chain Agent Identity verification.
 - Frontend: static dashboard for demo recording and judging.
 
@@ -25,8 +25,8 @@ This project is not a general health app. It is a Verifiable Agent Workflow Dash
 ## Core Demo Narrative
 
 1. The user defines a permission policy.
-2. The Health Guardian Agent reads only authorized mock data.
-3. A compute provider generates a redacted health summary.
+2. The Health Guardian Agent reads only authorized demo data.
+3. 0G Compute generates a redacted health summary.
 4. The system records an Agent action log.
 5. Stable hashes are generated for the permission policy, authorized health snapshot, public summary, and action log.
 6. A proof bundle is uploaded to 0G Storage.
@@ -90,7 +90,7 @@ M1 Verification Passed
 
 ## Privacy Boundary
 
-This project uses mock health data only. It intentionally follows a strict privacy boundary:
+This project uses demo health data only. It intentionally follows a strict privacy boundary:
 
 - No raw health data is uploaded to 0G.
 - Full hospital records are denied by the demo permission policy.
@@ -124,7 +124,7 @@ The 0G proof flow stores or references only proof-related data such as:
 ├── data/
 │   ├── agent/                         # Demo Agent Profile
 │   ├── permissions/                   # User permission policy
-│   └── raw/                           # Mock health data
+│   └── raw/                           # Demo health data
 ├── docs/                              # M1 0G proof flow notes
 ├── frontend/                          # Vite + React + Tailwind dashboard
 ├── logs/                              # Generated action logs
@@ -179,14 +179,14 @@ This intentionally records access to `hospital-record.json`. The verifier should
 
 ## Run The M1/M1.5 Proof Demo
 
-Mock mode:
+Local mock mode:
 
 ```bash
 npm run demo:m1
 npm run verify:m1
 ```
 
-Real 0G mode:
+Real 0G mode with 0G Compute:
 
 1. Copy `.env.example` to `.env`.
 2. Fill local secrets in `.env`.
@@ -204,7 +204,7 @@ npm run deploy:proof-registry
 ```
 
 6. Put the deployed contract address into `.env`.
-7. Set `ZERO_G_MODE=real`.
+7. Set `ZERO_G_MODE=real` and `COMPUTE_PROVIDER=zeroG`.
 8. Run:
 
 ```bash
@@ -220,14 +220,14 @@ The compute provider is selected by `COMPUTE_PROVIDER` in `.env`.
 
 Supported values:
 
+- `zeroG`, `zerog`, or `0g`: real 0G Compute through an OpenAI-compatible `/chat/completions` endpoint, using `ZERO_G_COMPUTE_API_KEY`, `ZERO_G_COMPUTE_BASE_URL`, and `ZERO_G_COMPUTE_MODEL`. The `OG_COMPUTE_API_KEY`, `OG_COMPUTE_BASE_URL`, and `OG_COMPUTE_MODEL` aliases are also supported.
 - `mock`: default deterministic local summary.
 - `local`: deterministic local summary marked as a local provider.
 - `openai`: OpenAI-compatible `/chat/completions`, using `OPENAI_API_KEY`, `OPENAI_BASE_URL`, and `OPENAI_MODEL`.
 - `glm`: GLM-compatible provider, using `GLM_API_KEY`, `GLM_BASE_URL`, and `GLM_MODEL`.
 - `anthropic`: stub for future extension.
-- `zeroG`: stub for future 0G Compute integration.
 
-If `COMPUTE_PROVIDER=openai` or `COMPUTE_PROVIDER=glm`, missing key, base URL, or model causes a clear error instead of falling back to mock.
+If `COMPUTE_PROVIDER=zeroG`, `COMPUTE_PROVIDER=openai`, or `COMPUTE_PROVIDER=glm`, missing key, base URL, or model causes a clear error instead of falling back to mock.
 
 ## Frontend Dashboard
 
@@ -249,7 +249,7 @@ The dashboard shows:
 
 - on-chain Agent identity;
 - user permission scope;
-- AI generation record;
+- 0G Compute generation record;
 - redacted summary;
 - 0G Storage and 0G Chain proof metadata;
 - verification checklist;
@@ -277,4 +277,4 @@ These are presentation artifacts only. They should not contain private keys or A
 
 ## Medical Disclaimer
 
-This project uses mock data only. The generated summary is not medical advice, is not a diagnosis, and cannot replace doctors, nutritionists, or other qualified professionals.
+This project uses demo data only. The generated summary is not medical advice, is not a diagnosis, and cannot replace doctors, nutritionists, or other qualified professionals.
