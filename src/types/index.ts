@@ -82,6 +82,30 @@ export type VerificationResult = {
   }>;
 };
 
+export type AgentProfileRecord = {
+  agentId: string;
+  name: string;
+  version: string;
+  owner: string;
+  capabilities: string[];
+  limitations: string[];
+  description: string;
+};
+
+export type AgentIdentityProof = {
+  agentProfileId: string;
+  agentProfileHash: string;
+  agentId: string;
+  name: string;
+  version: string;
+  ownerAddress: string;
+  capabilitiesHash: string;
+  metadataHash: string;
+  contractAddress?: string;
+  registrationTxHash?: string;
+  registeredAt?: string;
+};
+
 export type ZeroGMode = "mock" | "real";
 
 export type M1AgentActionLogEntry = {
@@ -111,6 +135,12 @@ export type M1ProofMetadata = {
   mode: ZeroGMode;
   agentId: string;
   taskId: string;
+  agentIdentityProof?: AgentIdentityProof;
+  agentProfileId: string;
+  agentProfileHash: string;
+  capabilitiesHash: string;
+  metadataHash: string;
+  agentRegistrationTxHash: string;
   userIdHash: string;
   permissionPolicyHash: string;
   rawHealthSnapshotHash: string;
@@ -135,6 +165,10 @@ export type ProofBundle = {
   createdAt: string;
   hashes: {
     taskId: string;
+    agentProfileId: string;
+    agentProfileHash: string;
+    capabilitiesHash: string;
+    metadataHash: string;
     userIdHash: string;
     permissionPolicyHash: string;
     rawHealthSnapshotHash: string;

@@ -1,12 +1,12 @@
 {
-  "taskId": "task_20260613060801",
+  "taskId": "task_20260622113856",
   "agentId": "health_guardian_001",
   "userId": "user_001",
   "events": [
     {
       "type": "permission_loaded",
       "message": "Permission loaded: permission_001",
-      "timestamp": "2026-06-13T06:08:01.877Z",
+      "timestamp": "2026-06-22T11:38:56.847Z",
       "metadata": {
         "permissionId": "permission_001"
       }
@@ -14,7 +14,7 @@
     {
       "type": "data_read",
       "message": "Authorized data read: sleep-data.json",
-      "timestamp": "2026-06-13T06:08:01.877Z",
+      "timestamp": "2026-06-22T11:38:56.848Z",
       "metadata": {
         "fileName": "sleep-data.json"
       }
@@ -22,7 +22,7 @@
     {
       "type": "data_read",
       "message": "Authorized data read: glucose-data.json",
-      "timestamp": "2026-06-13T06:08:01.878Z",
+      "timestamp": "2026-06-22T11:38:56.848Z",
       "metadata": {
         "fileName": "glucose-data.json"
       }
@@ -30,7 +30,7 @@
     {
       "type": "data_read",
       "message": "Authorized data read: blood-pressure-data.json",
-      "timestamp": "2026-06-13T06:08:01.878Z",
+      "timestamp": "2026-06-22T11:38:56.848Z",
       "metadata": {
         "fileName": "blood-pressure-data.json"
       }
@@ -38,10 +38,10 @@
     {
       "type": "summary_generated",
       "message": "Redacted health summary generated.",
-      "timestamp": "2026-06-13T06:08:01.878Z",
+      "timestamp": "2026-06-22T11:39:07.101Z",
       "metadata": {
         "outputFile": "reports/redacted-health-summary.json",
-        "computeProvider": "mock"
+        "computeProvider": "openai-compatible"
       }
     }
   ]

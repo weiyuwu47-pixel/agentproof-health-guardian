@@ -1,6 +1,7 @@
 import { join } from "path";
 import { runHealthGuardianAgent } from "../agents/healthGuardianAgent";
-import { getZeroGMode } from "../infrastructure/config/env";
+import { buildLocalAgentIdentityProof } from "../identity/agentIdentity";
+import { getZeroGMode, readEnv } from "../infrastructure/config/env";
 import { getChainProvider } from "../infrastructure/chain/getChainProvider";
 import type { TaskProofInput } from "../infrastructure/chain/ChainProvider";
 import { getStorageProvider } from "../infrastructure/storage/getStorageProvider";
@@ -74,6 +75,10 @@ export function proofBundleFromMetadata(metadata: M1ProofMetadata): ProofBundle 
     createdAt: metadata.createdAt,
     hashes: {
       taskId: metadata.taskId,
+      agentProfileId: metadata.agentProfileId,
+      agentProfileHash: metadata.agentProfileHash,
+      capabilitiesHash: metadata.capabilitiesHash,
+      metadataHash: metadata.metadataHash,
       userIdHash: metadata.userIdHash,
       permissionPolicyHash: metadata.permissionPolicyHash,
       rawHealthSnapshotHash: metadata.rawHealthSnapshotHash,
@@ -93,6 +98,22 @@ export function proofBundleFromMetadata(metadata: M1ProofMetadata): ProofBundle 
 export async function runM1ProofDemo(): Promise<M1ProofMetadata> {
   const mode = getZeroGMode();
   const permission = readJson<PermissionScope>(permissionPath);
+  const chainProvider = getChainProvider();
+  const localIdentityProof = buildLocalAgentIdentityProof(mode);
+  const registrationResult = await chainProvider.registerAgentProfile({
+    agentId: localIdentityProof.agentId,
+    name: localIdentityProof.name,
+    version: localIdentityProof.version,
+    capabilitiesHash: localIdentityProof.capabilitiesHash,
+    metadataHash: localIdentityProof.metadataHash
+  });
+  const agentIdentityProof = {
+    ...localIdentityProof,
+    agentProfileId: registrationResult.agentProfileId,
+    contractAddress: registrationResult.contractAddress,
+    registrationTxHash: registrationResult.txHash,
+    registeredAt: registrationResult.registeredAt
+  };
 
   await runHealthGuardianAgent();
 
@@ -178,6 +199,12 @@ export async function runM1ProofDemo(): Promise<M1ProofMetadata> {
     mode,
     agentId: permission.agentId,
     taskId,
+    agentIdentityProof,
+    agentProfileId: agentIdentityProof.agentProfileId,
+    agentProfileHash: agentIdentityProof.agentProfileHash,
+    capabilitiesHash: agentIdentityProof.capabilitiesHash,
+    metadataHash: agentIdentityProof.metadataHash,
+    agentRegistrationTxHash: agentIdentityProof.registrationTxHash ?? "",
     userIdHash,
     permissionPolicyHash,
     rawHealthSnapshotHash,
@@ -187,8 +214,8 @@ export async function runM1ProofDemo(): Promise<M1ProofMetadata> {
     storageUri: undefined,
     chainProofTxHash: "",
     proofId: "",
-    contractAddress: process.env.ZERO_G_PROOF_REGISTRY_ADDRESS ?? "",
-    network: process.env.ZERO_G_CHAIN_ID ? `0g-chain-${process.env.ZERO_G_CHAIN_ID}` : "",
+    contractAddress: readEnv("ZERO_G_PROOF_REGISTRY_ADDRESS") ?? "",
+    network: readEnv("ZERO_G_CHAIN_ID") ? `0g-chain-${readEnv("ZERO_G_CHAIN_ID")}` : "",
     issuer: permission.agentId,
     createdAt,
     verificationStatus: "pending"
@@ -216,13 +243,13 @@ export async function runM1ProofDemo(): Promise<M1ProofMetadata> {
   const taskProofInput: TaskProofInput = {
     agentId: metadataWithStorage.agentId,
     taskId: metadataWithStorage.taskId,
+    agentProfileId: metadataWithStorage.agentProfileId,
     permissionPolicyHash: metadataWithStorage.permissionPolicyHash,
     rawHealthSnapshotHash: metadataWithStorage.rawHealthSnapshotHash,
     publicSummaryHash: metadataWithStorage.publicSummaryHash,
     agentActionLogHash: metadataWithStorage.agentActionLogHash,
     storageRoot: metadataWithStorage.storageRoot
   };
-  const chainProvider = getChainProvider();
   const chainResult = await chainProvider.commitTaskProof(taskProofInput);
   const finalMetadata: M1ProofMetadata = {
     ...metadataWithStorage,
@@ -246,6 +273,7 @@ export async function verifyM1ProofArtifacts(): Promise<{
   const rawHealthSnapshot = readAuthorizedHealthSnapshot(permission);
   const m1Log = readJson<M1AgentActionLog>(m1LogPath);
   const metadata = readJson<M1ProofMetadata>(m1ProofPath);
+  const expectedIdentity = buildLocalAgentIdentityProof(metadata.mode);
 
   const expectedUserIdHash = hashString(permission.userId);
   const expectedPermissionHash = hashJson(permission);
@@ -259,6 +287,14 @@ export async function verifyM1ProofArtifacts(): Promise<{
   const isRealMode = metadata.mode === "real";
 
   const checks = [
+    {
+      name: "Agent identity hash check",
+      passed:
+        metadata.agentProfileHash === expectedIdentity.agentProfileHash &&
+        metadata.capabilitiesHash === expectedIdentity.capabilitiesHash &&
+        metadata.metadataHash === expectedIdentity.metadataHash,
+      message: "Agent identity hashes match the local Agent profile."
+    },
     {
       name: "User ID hash check",
       passed: metadata.userIdHash === expectedUserIdHash,
@@ -326,13 +362,59 @@ export async function verifyM1ProofArtifacts(): Promise<{
 
   if (isRealMode) {
     const chainProvider = getChainProvider();
+    if (chainProvider.getAgentProfile && metadata.agentProfileId) {
+      try {
+        const profile = chainProvider.getAgentProfile
+          ? await chainProvider.getAgentProfile(metadata.agentProfileId)
+          : undefined;
+        const profileRecord = profile as {
+          agentId?: string;
+          name?: string;
+          version?: string;
+          capabilitiesHash?: string;
+          metadataHash?: string;
+          owner?: string;
+          active?: boolean;
+        };
+        const ownerMatches =
+          !expectedIdentity.ownerAddress ||
+          (profileRecord.owner ?? "").toLowerCase() === expectedIdentity.ownerAddress.toLowerCase();
+        checks.push({
+          name: "On-chain agent profile read check",
+          passed:
+            Boolean(profileRecord?.active) &&
+            profileRecord.agentId === expectedIdentity.agentId &&
+            profileRecord.name === expectedIdentity.name &&
+            profileRecord.version === expectedIdentity.version &&
+            profileRecord.capabilitiesHash === expectedIdentity.capabilitiesHash &&
+            profileRecord.metadataHash === expectedIdentity.metadataHash &&
+            ownerMatches,
+          message: "On-chain AgentProfile matches the local Agent identity proof."
+        });
+      } catch (error) {
+        checks.push({
+          name: "On-chain agent profile read check",
+          passed: false,
+          message: error instanceof Error ? error.message : String(error)
+        });
+      }
+    }
+
     if (chainProvider.getTaskProof && metadata.proofId) {
       try {
         const chainProof = await chainProvider.getTaskProof(metadata.proofId);
+        const proofRecord = chainProof as { agentProfileId?: string };
         checks.push({
           name: "On-chain proof read check",
           passed: Boolean(chainProof),
           message: "On-chain proof was readable through the configured registry."
+        });
+        checks.push({
+          name: "Task proof bound to agent profile",
+          passed:
+            Boolean(proofRecord?.agentProfileId) &&
+            proofRecord.agentProfileId === metadata.agentProfileId,
+          message: "On-chain TaskProof agentProfileId matches registered AgentProfile."
         });
       } catch (error) {
         checks.push({

@@ -1,5 +1,6 @@
 import type { M1ProofMetadata } from "../types";
 import { getChainProvider } from "../infrastructure/chain/getChainProvider";
+import { hashString } from "../utils/hash";
 
 export async function writeProofToChain(proof: {
   permissionPolicyHash: string;
@@ -7,6 +8,7 @@ export async function writeProofToChain(proof: {
   publicSummaryHash: string;
   agentActionLogHash: string;
   storageRoot: string;
+  agentProfileId?: string;
   issuer: string;
   timestamp: string;
 }): Promise<{
@@ -21,6 +23,7 @@ export async function writeProofToChain(proof: {
   const result = await provider.commitTaskProof({
     agentId: proof.issuer,
     taskId: proof.timestamp,
+    agentProfileId: proof.agentProfileId ?? hashString(`legacy-agent-profile:${proof.issuer}`),
     permissionPolicyHash: proof.permissionPolicyHash,
     rawHealthSnapshotHash: proof.rawHealthSnapshotHash,
     publicSummaryHash: proof.publicSummaryHash,
@@ -46,6 +49,7 @@ export function chainProofPayload(metadata: M1ProofMetadata): {
   publicSummaryHash: string;
   agentActionLogHash: string;
   storageRoot: string;
+  agentProfileId?: string;
   issuer: string;
   timestamp: string;
 } {
@@ -55,6 +59,7 @@ export function chainProofPayload(metadata: M1ProofMetadata): {
     publicSummaryHash: metadata.publicSummaryHash,
     agentActionLogHash: metadata.agentActionLogHash,
     storageRoot: metadata.storageRoot,
+    agentProfileId: metadata.agentProfileId,
     issuer: metadata.issuer,
     timestamp: metadata.createdAt
   };

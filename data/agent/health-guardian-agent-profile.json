@@ -1,0 +1,18 @@
+{
+  "agentId": "health_guardian_001",
+  "name": "AgentProof Health Guardian",
+  "version": "0.1.0",
+  "owner": "env:ZERO_G_WALLET_ADDRESS",
+  "capabilities": [
+    "read_authorized_health_data",
+    "generate_redacted_health_summary",
+    "create_agent_action_record",
+    "create_task_proof"
+  ],
+  "limitations": [
+    "no_medical_diagnosis",
+    "no_raw_health_data_sharing",
+    "no_unauthorized_hospital_record_access"
+  ],
+  "description": "A verifiable health guardian agent that reads authorized mock health data, generates a redacted summary, and commits task proofs to 0G."
+}

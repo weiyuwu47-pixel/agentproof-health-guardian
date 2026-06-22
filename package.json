@@ -12,6 +12,8 @@
     "verify:m1": "tsx scripts/verify-m1.ts",
     "compile:contracts": "node scripts/compile-contracts.cjs",
     "deploy:proof-registry": "tsx scripts/deploy-proof-registry.ts",
+    "frontend:dev": "cd frontend && npm run dev",
+    "frontend:build": "cd frontend && npm run build",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [

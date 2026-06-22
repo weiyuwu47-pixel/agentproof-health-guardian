@@ -1,6 +1,6 @@
 {
   "agentId": "health_guardian_001",
-  "taskId": "task_20260613060801",
+  "taskId": "task_20260622113856",
   "userId": "user_001",
   "taskType": "generate_redacted_health_summary",
   "permissionId": "permission_001",
@@ -20,9 +20,9 @@
   ],
   "outputFile": "reports/redacted-health-summary.json",
   "inputHash": "0x3cd67b69dbc5dae8a0b53d6d35dd5ed8082b9b60d50f9258ff7577ed9f3be99b",
-  "outputHash": "0xfbc219b66ed685cd1fdee36efe009ccab4d79ad9556ca3d6c364c4e30a1162f4",
-  "actionLogHash": "0xb831586e5439a16a03a2b28d4ae31eb91f5e29c420caccc0a156b228b5c97842",
+  "outputHash": "0x843025629672a47c5864f0c181a5d881f52e9d4fc4b96cf9edd650fdd6ff8f2a",
+  "actionLogHash": "0x4f5d13209b18639693c71e6f958a2b2e229e1bcca29cc41747927f7e5011e3c8",
   "status": "success",
   "verificationResult": "pending",
-  "timestamp": "2026-06-13T06:08:01.878Z"
+  "timestamp": "2026-06-22T11:39:07.102Z"
 }

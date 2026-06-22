@@ -3,6 +3,7 @@ import { AnthropicComputeProvider } from "./AnthropicComputeProvider";
 import { MockComputeProvider } from "./MockComputeProvider";
 import { OpenAIComputeProvider } from "./OpenAIComputeProvider";
 import { ZeroGComputeProvider } from "./ZeroGComputeProvider";
+import { GlmComputeProvider } from "./GlmComputeProvider";
 import { readEnv } from "../config/env";
 
 export function getComputeProvider(): ComputeProvider {
@@ -15,13 +16,15 @@ export function getComputeProvider(): ComputeProvider {
       return new MockComputeProvider("local");
     case "openai":
       return new OpenAIComputeProvider();
+    case "glm":
+      return new GlmComputeProvider();
     case "anthropic":
       return new AnthropicComputeProvider();
     case "zeroG":
       return new ZeroGComputeProvider();
     default:
       throw new Error(
-        `Unsupported COMPUTE_PROVIDER "${provider}". Expected mock/openai/anthropic/local/zeroG.`
+        `Unsupported COMPUTE_PROVIDER "${provider}". Expected mock/openai/glm/anthropic/local/zeroG.`
       );
   }
 }

@@ -1,0 +1,86 @@
+{"kind":"deck","id":"pr/qzhb5v","name":"Deck"}
+{"kind":"layout","layoutId":"e9578b89-285f-4a83-82f5-03f8cc3261ad","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"f44a68d5-a0ed-4f70-8f86-3d2a69ce9871","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/0477sh","slide":1,"title":"Health Data · AgentProof · 0G","textShapes":5}
+{"kind":"shape","id":"sh/p0bi9s36","slide":1,"bbox":[0,0,1280,720]}
+{"kind":"shape","id":"sh/i9s36hcr","slide":1,"bbox":[830,80,520,520]}
+{"kind":"textbox","id":"sh/bulwval8","slide":1,"text":"Health Data · AgentProof · 0G","textPreview":"Health Data · AgentProof · 0G","textChars":29,"textLines":1,"bbox":[76,86,300,40]}
+{"kind":"textbox","id":"sh/032lszqt","slide":1,"text":"AgentProof\nHealth Guardian","textPreview":"AgentProof | Health Guardian","textChars":26,"textLines":2,"bbox":[72,170,760,170]}
+{"kind":"textbox","id":"sh/tovahoza","slide":1,"text":"基于 AgentProof 的健康管家 Agent\n验证 Agent 读取了什么、生成了什么、是否越权","textPreview":"基于 AgentProof 的健康管家 Agent | 验证 Agent 读取了什么、生成了什么、是否越权","textChars":51,"textLines":2,"bbox":[78,382,760,88]}
+{"kind":"shape","id":"sh/ixczed8v","slide":1,"bbox":[858,180,318,260]}
+{"kind":"textbox","id":"sh/bi9s36hc","slide":1,"text":"Demo 重点","textPreview":"Demo 重点","textChars":7,"textLines":1,"bbox":[882,202,270,34]}
+{"kind":"textbox","id":"sh/0rqd4vmt","slide":1,"text":"真实 compute 生成脱敏摘要\n真实 0G Storage 保存 proof bundle\n真实 0G Chain 记录 task proof","textPreview":"真实 compute 生成脱敏摘要 | 真实 0G Storage 保存 proof bundle | 真实 0G Chain 记录 task proof","textChars":73,"textLines":3,"bbox":[882,258,270,162]}
+{"kind":"notes","id":"nt/0477sh","slide":1,"text":"大家好，这个 demo 是基于 AgentProof 的健康管家 Agent。它展示的是：一个健康类 Agent 如何在用户授权范围内读取 mock 健康数据，调用 compute provider 生成脱敏摘要，并把 proof 上传到 0G Storage、把关键 hash 写入 0G Chain。"}
+{"kind":"slide","id":"sl/seyw7c","slide":2,"title":"为什么健康 Agent 需要可验证？","textShapes":10}
+{"kind":"shape","id":"sh/0rqd4vmt","slide":2,"bbox":[0,0,1280,720]}
+{"kind":"textbox","id":"sh/b6xkf6dc","slide":2,"text":"为什么健康 Agent 需要可验证？","textPreview":"为什么健康 Agent 需要可验证？","textChars":18,"textLines":1,"bbox":[52,42,930,54]}
+{"kind":"textbox","id":"sh/il0rqd4v","slide":2,"text":"AgentProof Health Guardian · 2/5","textPreview":"AgentProof Health Guardian · 2/5","textChars":32,"textLines":1,"bbox":[52,670,360,24]}
+{"kind":"textbox","id":"sh/t47y1kre","slide":2,"text":"健康数据属于高度敏感的个人隐私数据。关键问题不是 Agent 能不能生成摘要，而是：","textPreview":"健康数据属于高度敏感的个人隐私数据。关键问题不是 Agent 能不能生成摘要，而是：","textChars":42,"textLines":1,"bbox":[64,118,1070,60]}
+{"kind":"shape","id":"sh/0je9cvix","slide":2,"bbox":[70,220,330,210]}
+{"kind":"textbox","id":"sh/byhgn29g","slide":2,"text":"读取了什么？","textPreview":"读取了什么？","textChars":6,"textLines":1,"bbox":[94,242,282,34]}
+{"kind":"textbox","id":"sh/idonyd0z","slide":2,"text":"睡眠、血糖、血压？\n还是完整医院病历？","textPreview":"睡眠、血糖、血压？ | 还是完整医院病历？","textChars":19,"textLines":2,"bbox":[94,298,282,112]}
+{"kind":"shape","id":"sh/p0bi9s36","slide":2,"bbox":[470,220,330,210]}
+{"kind":"textbox","id":"sh/0fepkzup","slide":2,"text":"有没有越权？","textPreview":"有没有越权？","textChars":6,"textLines":1,"bbox":[494,242,282,34]}
+{"kind":"textbox","id":"sh/itgfmlkj","slide":2,"text":"是否遵守用户授权策略\n是否跳过 denied data","textPreview":"是否遵守用户授权策略 | 是否跳过 denied data","textChars":27,"textLines":2,"bbox":[494,298,282,112]}
+{"kind":"shape","id":"sh/7ed8bat4","slide":2,"bbox":[870,220,330,210]}
+{"kind":"textbox","id":"sh/0z61032l","slide":2,"text":"如何让第三方验证？","textPreview":"如何让第三方验证？","textChars":9,"textLines":1,"bbox":[894,242,282,34]}
+{"kind":"textbox","id":"sh/pkzupwb2","slide":2,"text":"摘要、日志和链上 proof\n能否独立校验一致","textPreview":"摘要、日志和链上 proof | 能否独立校验一致","textChars":23,"textLines":2,"bbox":[894,298,282,112]}
+{"kind":"textbox","id":"sh/ih4byhgn","slide":2,"text":"与普通健康类 Agent 的区别：AgentProof Health Guardian 不只生成健康摘要，还留下可验证行为记录。","textPreview":"与普通健康类 Agent 的区别：AgentProof Health Guardian 不只生成健康摘要，还留下可验证行为记录。","textChars":64,"textLines":1,"bbox":[90,500,1080,54]}
+{"kind":"notes","id":"nt/seyw7c","slide":2,"text":"健康数据在个人隐私数据里可能算隐私程度比较高的类型了。我们产品和市面上其他健康类 Agent 最大区别是：当 AI Agent 读取睡眠、血糖、血压这类敏感健康数据，并生成健康摘要时，用户和第三方可以验证它到底读取了什么、有没有越权。"}
+{"kind":"slide","id":"sl/ccqkdm","slide":3,"title":"Demo 工作流：从授权到链上 proof","textShapes":21}
+{"kind":"shape","id":"sh/d0z61032","slide":3,"bbox":[0,0,1280,720]}
+{"kind":"textbox","id":"sh/29gr2p8n","slide":3,"text":"Demo 工作流：从授权到链上 proof","textPreview":"Demo 工作流：从授权到链上 proof","textChars":21,"textLines":1,"bbox":[52,42,930,54]}
+{"kind":"textbox","id":"sh/vu9knih4","slide":3,"text":"AgentProof Health Guardian · 3/5","textPreview":"AgentProof Health Guardian · 3/5","textChars":32,"textLines":1,"bbox":[52,670,360,24]}
+{"kind":"shape","id":"sh/knih4byh","slide":3,"bbox":[70,142,360,136]}
+{"kind":"textbox","id":"sh/d8bat47y","slide":3,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[88,162,42,42]}
+{"kind":"textbox","id":"sh/2lszqtcj","slide":3,"text":"授权策略","textPreview":"授权策略","textChars":4,"textLines":1,"bbox":[144,164,262,34]}
+{"kind":"textbox","id":"sh/v6psfil0","slide":3,"text":"允许：睡眠 / 血糖 / 血压\n禁止：完整医院病历","textPreview":"允许：睡眠 / 血糖 / 血压 | 禁止：完整医院病历","textChars":25,"textLines":2,"bbox":[144,204,262,58]}
+{"kind":"shape","id":"sh/kre1w7mp","slide":3,"bbox":[464,142,360,136]}
+{"kind":"textbox","id":"sh/dcbulwva","slide":3,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[482,162,42,42]}
+{"kind":"textbox","id":"sh/lszqtcj6","slide":3,"text":"读取授权数据","textPreview":"读取授权数据","textChars":6,"textLines":1,"bbox":[538,164,262,34]}
+{"kind":"textbox","id":"sh/s72x4nap","slide":3,"text":"只读取 allowedData\n拒绝 deniedData","textPreview":"只读取 allowedData | 拒绝 deniedData","textChars":29,"textLines":2,"bbox":[538,204,262,58]}
+{"kind":"shape","id":"sh/3m94fu18","slide":3,"bbox":[858,142,360,136]}
+{"kind":"textbox","id":"sh/a5gbq1or","slide":3,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[876,162,42,42]}
+{"kind":"textbox","id":"sh/h4byhgn2","slide":3,"text":"Compute 摘要","textPreview":"Compute 摘要","textChars":10,"textLines":1,"bbox":[932,164,262,34]}
+{"kind":"textbox","id":"sh/sji5snel","slide":3,"text":"OpenAI-compatible provider\n生成脱敏健康摘要","textPreview":"OpenAI-compatible provider | 生成脱敏健康摘要","textChars":35,"textLines":2,"bbox":[932,204,262,58]}
+{"kind":"shape","id":"sh/3ylc7u54","slide":3,"bbox":[70,302,360,136]}
+{"kind":"textbox","id":"sh/adsji5sn","slide":3,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[88,322,42,42]}
+{"kind":"textbox","id":"sh/hgn29gr2","slide":3,"text":"日志与 Hash","textPreview":"日志与 Hash","textChars":8,"textLines":1,"bbox":[144,324,262,34]}
+{"kind":"textbox","id":"sh/svu9knih","slide":3,"text":"permission / data snapshot\nsummary / action log","textPreview":"permission / data snapshot | summary / action log","textChars":47,"textLines":2,"bbox":[144,364,262,58]}
+{"kind":"shape","id":"sh/4r65wjud","slide":3,"bbox":[464,302,360,136]}
+{"kind":"textbox","id":"sh/xc3ylc7u","slide":3,"text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[482,322,42,42]}
+{"kind":"textbox","id":"sh/mlkjm1cf","slide":3,"text":"0G Proof","textPreview":"0G Proof","textChars":8,"textLines":1,"bbox":[538,324,262,34]}
+{"kind":"textbox","id":"sh/f6dcbulw","slide":3,"text":"Storage 上传 proof bundle\nChain 写入 task proof","textPreview":"Storage 上传 proof bundle | Chain 写入 task proof","textChars":43,"textLines":2,"bbox":[538,364,262,58]}
+{"kind":"shape","id":"sh/4zidonyd","slide":3,"bbox":[858,302,360,136]}
+{"kind":"textbox","id":"sh/xkf6dcbu","slide":3,"text":"6","textPreview":"6","textChars":1,"textLines":1,"bbox":[876,322,42,42]}
+{"kind":"textbox","id":"sh/mtwra5gb","slide":3,"text":"验证","textPreview":"验证","textChars":2,"textLines":1,"bbox":[932,324,262,34]}
+{"kind":"textbox","id":"sh/fepkzupw","slide":3,"text":"重算本地 hash\n读取链上 proof","textPreview":"重算本地 hash | 读取链上 proof","textChars":20,"textLines":2,"bbox":[932,364,262,58]}
+{"kind":"textbox","id":"sh/83itgfml","slide":3,"text":"上传到 0G 的不是原始健康数据，而是 proof bundle、hash metadata 和可验证引用。","textPreview":"上传到 0G 的不是原始健康数据，而是 proof bundle、hash metadata 和可验证引用。","textChars":54,"textLines":1,"bbox":[108,565,1040,50]}
+{"kind":"notes","id":"nt/ccqkdm","slide":3,"text":"工作流是这样：系统先读取用户授权策略。示例中允许读取睡眠、血糖和血压，不允许读取完整医院病历。Agent 只读取被授权的数据，并调用 OpenAI-compatible compute provider 生成脱敏健康摘要。系统生成 Agent 行为日志，并分别对授权策略、授权健康数据快照、公开摘要和行为日志生成稳定 hash。最后，proof bundle 上传到 0G Storage，关键 hash 写入 0G Chain 的 proof registry。验证脚本会重新计算本地 hash，并读取链上 proof，确认记录和结果没有被篡改。"}
+{"kind":"slide","id":"sl/bv1u3d","slide":4,"title":"下一步：从 demo 到可审计协作网络","textShapes":9}
+{"kind":"shape","id":"sh/9cvixcze","slide":4,"bbox":[0,0,1280,720]}
+{"kind":"textbox","id":"sh/ylc7u54z","slide":4,"text":"下一步：从 demo 到可审计协作网络","textPreview":"下一步：从 demo 到可审计协作网络","textChars":19,"textLines":1,"bbox":[52,42,930,54]}
+{"kind":"textbox","id":"sh/r65wjudg","slide":4,"text":"AgentProof Health Guardian · 4/5","textPreview":"AgentProof Health Guardian · 4/5","textChars":32,"textLines":1,"bbox":[52,670,360,24]}
+{"kind":"shape","id":"sh/g3ex0nux","slide":4,"bbox":[70,150,350,330]}
+{"kind":"textbox","id":"sh/5o7qpg3e","slide":4,"text":"1. Agent 身份验证","textPreview":"1. Agent 身份验证","textChars":13,"textLines":1,"bbox":[94,172,302,34]}
+{"kind":"textbox","id":"sh/yxobm58z","slide":4,"text":"当健康数据流转给医生助理、营养师或保险理赔 Agent 时，需要知道这个 Health Guardian Agent 是谁、是否被用户授权、是否有权限分享摘要。","textPreview":"当健康数据流转给医生助理、营养师或保险理赔 Agent 时，需要知道这个 Health Guardian Agent 是谁、是否被用户授权、是否有权限分享摘要。","textChars":80,"textLines":1,"bbox":[94,228,302,232]}
+{"kind":"shape","id":"sh/nih4byhg","slide":4,"bbox":[465,150,350,330]}
+{"kind":"textbox","id":"sh/g7adsji5","slide":4,"text":"2. Agent-to-Agent 交互验证","textPreview":"2. Agent-to-Agent 交互验证","textChars":22,"textLines":1,"bbox":[489,172,302,34]}
+{"kind":"textbox","id":"sh/9s36hcrm","slide":4,"text":"未来分享给其他 Agent 的应该只是必要内容，而不是所有敏感信息。分享过程也应该形成可验证记录。","textPreview":"未来分享给其他 Agent 的应该只是必要内容，而不是所有敏感信息。分享过程也应该形成可验证记录。","textChars":49,"textLines":1,"bbox":[489,228,302,232]}
+{"kind":"shape","id":"sh/d8v6psfi","slide":4,"bbox":[860,150,350,330]}
+{"kind":"textbox","id":"sh/onyd0z61","slide":4,"text":"3. AI 生成记录","textPreview":"3. AI 生成记录","textChars":10,"textLines":1,"bbox":[884,172,302,34]}
+{"kind":"textbox","id":"sh/z25kb6xk","slide":4,"text":"我们不是证明 AI 建议医学正确，而是证明这份摘要来自某次授权数据快照和某次生成流程，不是凭空编造。","textPreview":"我们不是证明 AI 建议医学正确，而是证明这份摘要来自某次授权数据快照和某次生成流程，不是凭空编造。","textChars":50,"textLines":1,"bbox":[884,228,302,232]}
+{"kind":"textbox","id":"sh/6hcrmhk3","slide":4,"text":"目标：让敏感数据场景里的 Agent 协作可授权、可追踪、可验证。","textPreview":"目标：让敏感数据场景里的 Agent 协作可授权、可追踪、可验证。","textChars":33,"textLines":1,"bbox":[110,535,1060,48]}
+{"kind":"notes","id":"nt/bv1u3d","slide":4,"text":"未来除了做成用户友好的 app，我们还会做 Agent 身份验证、Agent-to-Agent 交互验证和 AI 生成记录。重点不是证明 AI 的建议一定医学正确，而是证明：这份摘要确实来自某次授权数据、某个生成流程，而不是 AI 编的。"}
+{"kind":"slide","id":"sl/ipg5xz","slide":5,"title":"长期目标","textShapes":9}
+{"kind":"shape","id":"sh/jm1cfa9w","slide":5,"bbox":[0,0,1280,720]}
+{"kind":"textbox","id":"sh/c7u54zid","slide":5,"text":"长期目标","textPreview":"长期目标","textChars":4,"textLines":1,"bbox":[72,62,540,70]}
+{"kind":"textbox","id":"sh/1orytsvu","slide":5,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[104,202,36,36]}
+{"kind":"textbox","id":"sh/u9knih4b","slide":5,"text":"用户友好的健康管家 app","textPreview":"用户友好的健康管家 app","textChars":13,"textLines":1,"bbox":[166,190,870,58]}
+{"kind":"textbox","id":"sh/judg7ads","slide":5,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[104,317,36,36]}
+{"kind":"textbox","id":"sh/cfa9w3m9","slide":5,"text":"面向敏感数据场景的可审计 Agent 工作流","textPreview":"面向敏感数据场景的可审计 Agent 工作流","textChars":22,"textLines":1,"bbox":[166,305,870,58]}
+{"kind":"textbox","id":"sh/1032lszq","slide":5,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[104,432,36,36]}
+{"kind":"textbox","id":"sh/udg7adsj","slide":5,"text":"可复用的 AgentProof skill / 开发者工具","textPreview":"可复用的 AgentProof skill / 开发者工具","textChars":29,"textLines":1,"bbox":[166,420,870,58]}
+{"kind":"textbox","id":"sh/nyd0z610","slide":5,"text":"AgentProof Health Guardian","textPreview":"AgentProof Health Guardian","textChars":26,"textLines":1,"bbox":[74,635,500,30]}
+{"kind":"textbox","id":"sh/v6psfil0","slide":5,"text":"从健康 demo 开始，走向可验证的敏感数据 Agent 基础设施。","textPreview":"从健康 demo 开始，走向可验证的敏感数据 Agent 基础设施。","textChars":34,"textLines":1,"bbox":[650,620,500,60]}
+{"kind":"notes","id":"nt/ipg5xz","slide":5,"text":"我们的长期目标，是不仅做一个用户友好的 app，还会逐步发展成面向敏感数据场景的可审计 Agent 工作流，并进一步抽象成开发者可以接入的 AgentProof skill 或者开发者工具。"}

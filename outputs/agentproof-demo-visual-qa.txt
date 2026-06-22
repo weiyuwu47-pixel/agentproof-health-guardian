@@ -1,0 +1,19 @@
+Visual QA for agentproof-health-guardian-demo.pptx
+
+Rendered preview files:
+- outputs/agentproof-demo-previews/slide-01.png
+- outputs/agentproof-demo-previews/slide-02.png
+- outputs/agentproof-demo-previews/slide-03.png
+- outputs/agentproof-demo-previews/slide-04.png
+- outputs/agentproof-demo-previews/slide-05.png
+
+Checks:
+- Slide count is 5.
+- Text is visible against backgrounds.
+- No obvious overlap, clipping, or blank slides after the second render pass.
+- Slide 3 was changed from a single 6-step row to a 3x2 workflow grid for legibility.
+- Slide 4 title card clipping was corrected.
+
+Known content correction:
+- Use "OpenAI-compatible API / compute provider" instead of "OpenAI's API" unless the exact provider is OpenAI.
+- Use "0G Storage" for proof bundle upload and "0G Chain proof registry" for hash recording.

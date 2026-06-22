@@ -1,0 +1,13 @@
+AgentProof Health Guardian 演示脚本校对
+
+需要修正或更精确的点：
+
+1. "compute privoder" 应改为 "compute provider"。
+2. "目前用的是 openai 的 api" 更准确地说是 "OpenAI-compatible API / OpenAI-compatible compute provider"。当前生成摘要里记录的是 computeProvider=openai-compatible，model=gpt-5.4。
+3. "把证明文件包上传到0G" 建议明确为 "上传到 0G Storage"。
+4. "把关键哈希值写入的 0G 区块链" 应改为 "把关键哈希值写入 0G Chain 上的 proof registry 合约"。
+5. "用户允许 Agent 读取睡眠、血糖和血压数据" 在 demo 里是 mock 健康数据，不是真实健康平台数据。
+6. "不能分享原始健康数据，也不能做医疗诊断" 与当前 permission / disclaimer 逻辑一致。
+7. "0G 不需要看到原始健康数据" 与当前设计一致：proof metadata 记录 hash、storageRoot、txHash、proofId 等；不把原始医院病历或原始健康数据上链。
+8. "验证脚本读取链上 proof" 与当前 verify:m1 的 On-chain proof read check 一致。
+9. "AI 生成记录" 建议表达为 "证明这份摘要来自某次授权数据快照和某次生成流程"，不要说证明 AI 内容医学正确。

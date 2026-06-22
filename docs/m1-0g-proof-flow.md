@@ -9,14 +9,24 @@ M1 proves that AgentProof Health Guardian can produce verifiable evidence for an
 - the public redacted summary hash,
 - the structured Agent action log hash,
 - the proof metadata reference for 0G Storage / 0G Chain.
+- the registered Agent Profile identity bound to the task proof.
 
-M1a is the mock proof flow and is complete. M1b adds real 0G Storage upload. M1c adds real 0G Chain proof registry writing. Mock mode does not prove a real on-chain transaction; it is a local simulation for development.
+M1a is the mock proof flow and is complete. M1b adds real 0G Storage upload. M1c adds real 0G Chain proof registry writing. M1.5 adds lightweight Agent Identity Proof. Mock mode does not prove a real on-chain transaction; it is a local simulation for development.
+
+## What 0G verifies
+
+1. Agent Identity: the Health Guardian Agent has an on-chain Agent Profile.
+2. Permission Scope: the permission policy hash is recorded.
+3. AI Generation Record: the public summary hash and compute metadata are recorded.
+4. Action Log: the structured Agent action log hash is recorded.
+5. Task Proof: the task proof is bound to the registered `agentProfileId`.
 
 ## Data flow
 
 ```text
 raw health snapshot
 -> permission check
+-> agent profile registration
 -> public summary
 -> action log
 -> hashes
@@ -26,7 +36,24 @@ raw health snapshot
 -> local verification
 ```
 
-The proof metadata does not store raw health data. It stores hashes, local/mock or real storage root, mock/real chain transaction reference, proofId, issuer, timestamp, and verification status.
+The proof metadata does not store raw health data. It stores hashes, Agent identity proof, local/mock or real storage root, mock/real chain transaction reference, proofId, issuer, timestamp, and verification status.
+
+## Agent Identity Proof
+
+M1.5 registers a lightweight Agent Profile on-chain before writing task proofs. The profile contains:
+
+- `agentId`
+- `name`
+- `version`
+- `capabilitiesHash`
+- `metadataHash`
+- `owner`
+- `registeredAt`
+- `active`
+
+Each task proof includes `agentProfileId`. `verify:m1` reads both the on-chain Agent Profile and on-chain Task Proof, then checks that the task proof is bound to the registered Agent.
+
+This is not a full Agentic ID / ERC-7857 implementation. It is a minimal identity verification loop that can later evolve into 0G Agentic ID or a fuller Agent Reputation Layer.
 
 ## Mock mode
 
@@ -84,7 +111,8 @@ Real mode flow:
 
 - `mock`: default deterministic local provider.
 - `local`: same local behavior, named local.
-- `openai`: stub; requires `OPENAI_API_KEY` if selected, but does not call the API in M1.
+- `openai`: real OpenAI-compatible `/chat/completions` provider.
+- `glm`: GLM-compatible provider.
 - `anthropic`: stub; requires `ANTHROPIC_API_KEY` if selected, but does not call the API in M1.
 - `zeroG`: stub; 0G Compute is not implemented in M1.
 
@@ -135,6 +163,6 @@ Status: M1 demo completed
 
 - Mock mode is local simulation only.
 - Real 0G Storage and Chain require funded testnet credentials and deployed registry address.
-- OpenAI, Anthropic, and 0G Compute providers are stubs in M1.
+- Anthropic and 0G Compute providers are stubs in M1. OpenAI-compatible and GLM-compatible providers can make real requests when configured.
 - The health summary is a demo output and is not medical advice or diagnosis.
 - Raw health data is not uploaded or stored on-chain by M1; only hashes and proof references are written to proof metadata.
